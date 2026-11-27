@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地元の現場・事務の業務自動化・ITサポート｜宮城県美里町・周辺地域対応</title>
+  <meta name="description" content="動かなくなったExcel・Accessの修理から、毎日の手作業・データ転記の自動化まで。専門用語なしで分かりやすくサポートする小規模事業者向けIT支援サービスです。">
+  <style>
+    :root {
+      --primary: #1a365d;       /* 信頼感のある濃紺 */
+      --primary-light: #2b6cb0; /* アクセントの青 */
+      --accent: #2f855a;        /* 安心感・CTAの深緑 */
+      --accent-hover: #276749;
+      --bg-base: #ffffff;
+      --bg-gray: #f7fafc;
+      --bg-blue-tint: #ebf8ff;
+      --text-main: #2d3748;
+      --text-muted: #4a5568;
+      --border: #e2e8f0;
+      --radius: 8px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-base);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .header-cta {
+      background-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color 0.2s;
+    }
+
+    .header-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #234e82 100%);
+      color: #ffffff;
+      padding: 72px 0 80px;
+      text-align: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+      line-height: 1.4;
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.125rem);
+      max-width: 720px;
+      margin: 0 auto 36px;
+      color: #e2e8f0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.125rem;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Section Common */
+    section {
+      padding: 68px 0;
+    }
+
+    section:nth-of-type(even) {
+      background-color: var(--bg-gray);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .section-lead {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+    }
+
+    /* Pain Points */
+    .pain-box {
+      background-color: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 780px;
+      margin: 0 auto 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .pain-list {
+      list-style: none;
+    }
+
+    .pain-list li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .pain-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pain-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .pain-bridge {
+      background-color: var(--bg-blue-tint);
+      border-left: 5px solid var(--primary-light);
+      padding: 20px 24px;
+      border-radius: 4px;
+      max-width: 780px;
+      margin: 0 auto;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Services */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-num {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .card p {
+      font-size: 0.975rem;
+      color: var(--text-muted);
+    }
+
+    /* Reasons */
+    .reason-item {
+      display: flex;
+      gap: 20px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      align-items: flex-start;
+    }
+
+    .reason-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .reason-content h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    /* Pricing */
+    .price-table {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 16px;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .price-table th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .price-amount {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-note {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Flow */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .flow-step {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-label {
+      color: var(--primary-light);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .flow-step h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .flow-step p {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+    }
+
+    /* Profile & Info */
+    .profile-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .profile-text {
+      margin-bottom: 24px;
+      color: var(--text-main);
+    }
+
+    .info-list {
+      width: 100%;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .info-term {
+      width: 160px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .info-desc {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* Contact Form */
+    .form-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .required {
+      background-color: #e53e3e;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #cbd5e0;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td {
+        display: block;
+        width: 100%;
+      }
+      .price-table thead {
+        display: none;
+      }
+      .price-table tr {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .price-table td {
+        border-bottom: none;
+        padding: 6px 18px;
+      }
+      .reason-item {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">【三浦屋IT業務サポート】</a>
+      <a href="#contact" class="header-cta">無料相談・お問い合わせ</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badges">
+        <span class="badge">専門用語なし</span>
+        <span class="badge">1回限りのスポット依頼OK</span>
+        <span class="badge">宮城県美里町・周辺地域対応</span>
+      </div>
+      <h1>地元の現場・事務の「困った」を、<br>小さなITの力で解決します。</h1>
+      <p>
+        動かなくなったExcel・Accessの修理から、毎日の面倒な手作業・転記の自動化まで。<br>
+        大がかりなシステム導入は不要。今ある業務を活かした「小回りの利く改善」をスポットで承ります。
+      </p>
+      <a href="#contact" class="btn-primary">まずは無料相談・お問い合わせ</a>
+    </div>
+  </section>
+
+  <!-- Pain Points -->
+  <section id="problems">
+    <div class="container">
+      <h2 class="section-title">日々の業務で、こんなお悩みはありませんか？</h2>
+      <p class="section-lead">地域の小規模事業者様・個人事業主様から多く寄せられるご相談です。</p>
+
+      <div class="pain-box">
+        <ul class="pain-list">
+          <li>昔作った<strong>AccessやExcelマクロが急にエラー</strong>を出して動かなくなった</li>
+          <li>作成した担当者が退職し、<strong>中身がブラックボックス化</strong>して誰も直せない</li>
+          <li>毎日・毎月の<strong>伝票転記やCSVデータの集計</strong>を手作業でやっていて残業が減らない</li>
+          <li>業者に相談したら「システムの刷新で数百万円」と言われ、諦めてしまった</li>
+          <li>ITに詳しい社員がおらず、<strong>「ちょっとしたパソコンの困りごと」を相談できる相手がいない</strong></li>
+        </ul>
+      </div>
+
+      <div class="pain-bridge">
+        そのお悩み、大がかりなシステムを入れなくても解決できます。<br>
+        今の業務の流れはそのままに、「一番面倒な部分だけ」を自動化する小さな道具をお作りします。
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">お手伝いできること</h2>
+      <p class="section-lead">現場の使いやすさを第一に、小回りの利く3つのメニューをご用意しています。</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">SERVICE 01</span>
+          <h3>Excel・Accessの<br>修理・改修レスキュー</h3>
+          <p>エラーが出て動かなくなった業務ファイルや、重くて使いづらくなった社内管理表を修理・改修します。「作った人がいない」「設計図がない」状態でも、中身を解析して今すぐ使える状態に復旧します。</p>
+        </div>
+
+        <div class="card">
+          <span class="card-num">SERVICE 02</span>
+          <h3>毎日の手作業・<br>データ転記の自動化</h3>
+          <p>「メールやFAXで届く注文データの転記」「複数ファイルの集計・帳票作成」「別システムへのデータ取り込み」など、人が毎日繰り返している定型作業を、ボタン一つで終わる自動化ツールに置き換えます。</p>
+        </div>
+
+        <div class="card">
+          <span class="card-num">SERVICE 03</span>
+          <h3>社内ITの「ちょっとした相談役」</h3>
+          <p>「現場スタッフがスマホから入力できる簡単な画面が欲しい」「今の業務をもっとラクにする方法はないか相談したい」など、IT専門の担当者がいない事業者様の「地域の相談窓口」として柔軟に対応します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reasons -->
+  <section id="reasons">
+    <div class="container">
+      <h2 class="section-title">安心してお任せいただける理由</h2>
+      <p class="section-lead">「売り込み」ではなく、現場の課題解決に徹するスタンスを大切にしています。</p>
+
+      <div style="max-width: 820px; margin: 0 auto;">
+        <div class="reason-item">
+          <div class="reason-icon">1</div>
+          <div class="reason-content">
+            <h3>ITの専門用語を使いません</h3>
+            <p>難しい横文字や専門用語は使いません。「普段どんな作業をしていて、どこが大変か」を現場の言葉で丁寧にお伺いし、分かりやすくご提案します。</p>
+          </div>
+        </div>
+
+        <div class="reason-item">
+          <div class="reason-icon">2</div>
+          <div class="reason-content">
+            <h3>必要な分だけの「スポット・低コスト」対応</h3>
+            <p>高額な月額保守契約や、不要なパッケージソフトの売り込みは一切いたしません。「このファイルだけ直したい」「この作業だけ自動化したい」という単発のご依頼を歓迎します。</p>
+          </div>
+        </div>
+
+        <div class="reason-item">
+          <div class="reason-icon">3</div>
+          <div class="reason-content">
+            <h3>「現場の泥臭さ」を理解した使いやすさ</h3>
+            <p>地域の事業や現場作業の実情を踏まえ、パソコンが苦手な事務員さんや現場スタッフでも迷わず使える「シンプルで壊れにくい仕組み」にこだわります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">料金の目安</h2>
+      <p class="section-lead">作業内容や規模に応じて、事前に必ず明確なお見積もりをご提示いたします。お見積もり後の追加請求はございません。</p>
+
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>メニュー内容</th>
+            <th>料金目安</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>業務整理・ITお困りごと相談（対面・オンライン）</strong><br>
+              <span style="font-size: 0.9rem; color: var(--text-muted);">現状のヒアリング、改善方針のご提案、簡単なPC・ツール設定など（60分〜）</span>
+            </td>
+            <td class="price-amount">5,000円〜</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Excel / Accessのエラー修正・機能改修</strong><br>
+              <span style="font-size: 0.9rem; color: var(--text-muted);">既存ファイルの不具合解消、集計・印刷機能の追加など</span>
+            </td>
+            <td class="price-amount">10,000円〜</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>小規模な業務自動化ツール・連携スクリプト制作</strong><br>
+              <span style="font-size: 0.9rem; color: var(--text-muted);">データ転記の自動化、CSV整形ツール、簡易Web入力フォーム制作など</span>
+            </td>
+            <td class="price-amount">20,000円〜</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="price-note">
+        ※内容の複雑さによって変動いたします。まずは「こんなことできる？」という段階でお気軽にご相談ください（お見積もりは無料です）。
+      </p>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section id="flow">
+    <div class="container">
+      <h2 class="section-title">ご相談から完了までの流れ</h2>
+      <p class="section-lead">初めての方でも安心していただけるよう、段階ごとに確認しながら進めます。</p>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="flow-label">STEP 01</span>
+          <h3>お問い合わせ（無料）</h3>
+          <p>下記フォームより「今困っていること」をざっくりとお知らせください。</p>
+        </div>
+
+        <div class="flow-step">
+          <span class="flow-label">STEP 02</span>
+          <h3>ヒアリング・確認</h3>
+          <p>実際の画面や作業の流れを拝見し、改善方法を整理します（美里町周辺は訪問も可）。</p>
+        </div>
+
+        <div class="flow-step">
+          <span class="flow-label">STEP 03</span>
+          <h3>お見積もりのご提示</h3>
+          <p>解決策と費用、納期をご提示します。ご納得いただけた場合のみご契約となります。</p>
+        </div>
+
+        <div class="flow-step">
+          <span class="flow-label">STEP 04</span>
+          <h3>制作・動作確認・納品</h3>
+          <p>ツールを作成・改修し、実際の業務環境で動作確認のうえ操作方法をご説明します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile">
+    <div class="container">
+      <h2 class="section-title">代表プロフィール・事業所概要</h2>
+
+      <div class="profile-card">
+        <div class="profile-name">代表：三浦 佳明（みうら よしあき）</div>
+        <p class="profile-text">
+          システム開発・ソフトウェアエンジニアとしての経験と、地域での実業（農業等）に携わる現場感覚の両面を活かし、小規模事業者様向けの業務効率化サポートを行っております。<br>
+          「ITは難しくてよく分からない」「大手に頼むほどではないけれど、日々の事務作業をなんとかしたい」という地域の事業者様の頼れる右腕として、一つひとつの課題に誠実に向き合います。
+        </p>
+
+        <div class="info-list">
+          <div class="info-row">
+            <div class="info-term">屋号</div>
+            <div class="info-desc">【三浦屋IT業務サポート】</div>
+          </div>
+          <div class="info-row">
+            <div class="info-term">所在地</div>
+            <div class="info-desc">宮城県遠田郡美里町【三浦屋】</div>
+          </div>
+          <div class="info-row">
+            <div class="info-term">対応エリア</div>
+            <div class="info-desc">美里町、大崎市、涌谷町、石巻市、仙台市など宮城県内一円（オンライン対応は全国可）</div>
+          </div>
+          <div class="info-row">
+            <div class="info-term">事業内容</div>
+            <div class="info-desc">業務自動化ツールの設計・制作、Excel/Access改修、小規模IT導入支援</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">お問い合わせ・無料相談</h2>
+      <p class="section-lead">
+        「こんなこと頼んでもいいのかな？」「いくらかかるか目安だけ知りたい」という段階でも大歓迎です。<br>
+        下記フォームよりお気軽にご連絡ください。2営業日以内にお返事いたします。
+      </p>
+
+      <div class="form-box">
+        <!-- ※フォーム送信先は Formspree や自作の Cloudflare Workers エンドポイント等に差し替えてください -->
+        <form action="https://formspree.io/f/xyewazov" method="POST">
+          <div class="form-group">
+            <label for="name">お名前 / 会社名・屋号 <span class="required">必須</span></label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="例：株式会社〇〇 山田 太郎" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">メールアドレス <span class="required">必須</span></label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="例：info@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">お電話番号（任意）</label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="例：090-0000-0000">
+          </div>
+
+          <div class="form-group">
+            <label for="message">ご相談内容 <span class="required">必須</span></label>
+            <textarea id="message" name="message" class="form-control" placeholder="例：使っているExcelのマクロがエラーで動かなくなりました。一度見てもらえますか？" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">この内容で送信する</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 【三浦屋IT業務サポート】 All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
